@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LexoScroll</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../icons/icon48.png" alt="" />
+      <div>
+        <h1>LexoScroll</h1>
+        <p>Keep your place while you read</p>
+      </div>
+    </div>
+    <label class="switch" title="Turn LexoScroll on or off">
+      <input type="checkbox" id="enabled" />
+      <span class="track"><span class="thumb"></span></span>
+    </label>
+  </header>
+
+  <section class="card" id="statusCard">
+    <div class="status">
+      <span class="dot" id="statusDot"></span>
+      <div class="status-text">
+        <div id="statusTitle">Checking this page…</div>
+        <div id="statusSub" class="sub"></div>
+      </div>
+    </div>
+    <div class="progress" id="progress" hidden><i id="progressFill"></i></div>
+    <div class="actions" id="actions"></div>
+  </section>
+
+  <section class="field">
+    <div class="label"><span>Reading pace</span><span id="wpmValue" class="value">300 wpm</span></div>
+    <input type="range" id="wpm" min="60" max="1000" step="10" />
+    <label class="check">
+      <input type="checkbox" id="pacing" />
+      <span>Linger on punctuation and paragraph ends</span>
+    </label>
+  </section>
+
+  <section class="field">
+    <div class="label"><span>Look</span></div>
+    <div class="segmented" id="style">
+      <button data-v="highlight">Highlight</button>
+      <button data-v="dim">Dim read text</button>
+      <button data-v="underline">Underline</button>
+    </div>
+    <div class="swatches" id="color">
+      <button data-v="amber" title="Amber" aria-label="Amber"></button>
+      <button data-v="green" title="Green" aria-label="Green"></button>
+      <button data-v="blue" title="Blue" aria-label="Blue"></button>
+      <button data-v="pink" title="Pink" aria-label="Pink"></button>
+    </div>
+    <div class="label sublabel"><span>Current word strength</span><span id="focusValue" class="value">55%</span></div>
+    <input type="range" id="focus" min="10" max="100" step="5" />
+  </section>
+
+  <section class="field">
+    <div class="label"><span>Keys</span><span class="muted">click to change</span></div>
+    <div class="keys">
+      <button class="key" id="backwardKey" data-dir="backward"></button>
+      <button class="key" id="forwardKey" data-dir="forward"></button>
+    </div>
+  </section>
+
+  <section class="field">
+    <label class="check">
+      <input type="checkbox" id="pdfOffer" />
+      <span>On PDFs, offer to open the LexoScroll reader</span>
+    </label>
+  </section>
+
+  <details class="help">
+    <summary>How to use</summary>
+    <ul id="helpList"></ul>
+  </details>
+
+  <script src="../src/shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

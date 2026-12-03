@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LexoScroll Reader</title>
+  <link rel="icon" href="../icons/icon16.png" />
+  <link rel="stylesheet" href="reader.css" />
+</head>
+<body>
+  <header id="toolbar">
+    <div class="left">
+      <img class="logo" src="../icons/icon48.png" alt="" />
+      <span id="docTitle" class="title">Loading…</span>
+    </div>
+
+    <div class="center">
+      <label class="page-box" title="Go to page">
+        <input id="pageInput" type="text" inputmode="numeric" value="1" aria-label="Page number" />
+        <span>/ <span id="pageCount">–</span></span>
+      </label>
+      <span class="sep"></span>
+      <button id="zoomOut" class="icon" title="Zoom out (Ctrl −)" aria-label="Zoom out">−</button>
+      <button id="zoomLabel" class="zoom-label" title="Fit to width">100%</button>
+      <button id="zoomIn" class="icon" title="Zoom in (Ctrl +)" aria-label="Zoom in">+</button>
+    </div>
+
+    <div class="right">
+      <span id="keysHint" class="hint"></span>
+      <button id="nativeBtn" class="ghost" title="Reopen this PDF in Chrome's built-in viewer">Open in Chrome viewer</button>
+    </div>
+    <div id="loadBar"><i></i></div>
+  </header>
+
+  <main id="viewer" aria-label="PDF pages"></main>
+
+  <div id="errorBox" hidden>
+    <h2>Couldn't open this PDF</h2>
+    <p id="errorText"></p>
+    <button id="errorNative" class="primary">Open in Chrome's viewer</button>
+  </div>
+
+  <script src="../src/shared.js"></script>
+  <script src="../src/engine.js"></script>
+  <script type="module" src="reader.js"></script>
+</body>
+</html>

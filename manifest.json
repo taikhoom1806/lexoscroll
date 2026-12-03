@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "LexoScroll",
+  "version": "1.0.0",
+  "description": "Keep your place while you read. Hold an arrow key to sweep a highlight through articles and research papers at your own pace.",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "lib/Readability.js",
+        "src/shared.js",
+        "src/detect.js",
+        "src/engine.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "LexoScroll"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
